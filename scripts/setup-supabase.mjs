@@ -220,8 +220,9 @@ async function seedIfEmpty() {
   if (annErr) {
     console.error("\n❌ announcements table missing:");
     console.error("   ", annErr.message);
+    const projectRef = new URL(url).hostname.split(".")[0];
     console.error(
-      "\n→ Open https://supabase.com/dashboard/project/ajiowryfakueykqrdchc/sql/new",
+      `\n→ Open https://supabase.com/dashboard/project/${projectRef}/sql/new`,
     );
     console.error("→ Paste and run the contents of supabase/schema.sql");
     console.error("→ Then run: npm run setup:supabase\n");

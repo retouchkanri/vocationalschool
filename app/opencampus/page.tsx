@@ -74,9 +74,14 @@ const EXPERIENCES = [
 
 /** 開催日程 */
 const DATES = [
-  { date: "8/23", dow: "日", closed: true },
-  { date: "9/19", dow: "土", closed: false },
-  { date: "10/12", dow: "祝・月", closed: false },
+  { date: "1/10", dow: "日", closed: false },
+  { date: "3/13", dow: "土", closed: false },
+  { date: "4/3", dow: "土", closed: false },
+  { date: "4/25", dow: "日", closed: false },
+  { date: "5/8", dow: "土", closed: false },
+  { date: "5/30", dow: "日", closed: false },
+  { date: "6/27", dow: "日", closed: false },
+  { date: "7/11", dow: "日", closed: false },
 ] as const;
 
 /** 体験入学参加者の感想（アンケートより） */
@@ -240,26 +245,23 @@ export default function OpenCampusPage() {
             lead="現在、受け中の学校見学、オープンキャンパスは、以下の日程となります。"
             light
           />
-          <RevealGroup className="mx-auto grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3 md:gap-6 sm:items-stretch">
+          <RevealGroup className="mx-auto grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-4 md:gap-5 sm:items-stretch">
             {DATES.map((d) => (
-              <RevealItem key={d.date} className="h-full">
+              <RevealItem key={`${d.date}-${d.dow}`} className="h-full">
                 <div
-                  className={`group flex h-full min-h-[11.5rem] flex-col items-center justify-center rounded-2xl border px-4 py-8 text-center transition-all duration-300 ${
+                  className={`group flex h-full min-h-[9.5rem] flex-col items-center justify-center rounded-2xl border px-3 py-6 text-center transition-all duration-300 md:min-h-[11rem] md:px-4 md:py-8 ${
                     d.closed
                       ? "border-white/10 bg-white/[0.03]"
                       : "border-white/15 bg-white/5 hover:-translate-y-1 hover:border-tan/60 hover:bg-white/10"
                   }`}
                 >
+                  {d.closed ? (
+                    <p className="mb-2 text-xs font-bold tracking-wider text-white/40">
+                      受付終了
+                    </p>
+                  ) : null}
                   <p
-                    className={`mb-2 text-xs font-bold tracking-wider ${
-                      d.closed ? "text-white/40" : "invisible"
-                    }`}
-                    aria-hidden={!d.closed}
-                  >
-                    受付終了
-                  </p>
-                  <p
-                    className={`font-display text-4xl font-semibold tracking-wider md:text-5xl ${
+                    className={`font-display text-3xl font-semibold tracking-wider md:text-4xl ${
                       d.closed ? "text-white/40" : "text-white"
                     }`}
                   >

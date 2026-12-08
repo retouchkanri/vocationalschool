@@ -395,7 +395,7 @@ export default function FeaturesPage() {
                 — 本物の環境で、本物を学ぶ。
               </>
             }
-            lead="乗用馬から現役競走馬まで約118頭。生きた教材に囲まれた実践の毎日が、未経験者を2年間でプロへと育てます。"
+            lead="乗用馬から現役競走馬まで、約118頭の馬たちが生きた教材。馬の飼養管理や騎乗、調教など、実践を重ねる毎日を通じて、確かな知識と技術を身につけます。未経験からでも、2年間で馬業界のプロを目指せる教育環境がここにあります。"
           />
           <RevealGroup className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 md:gap-7">
             {learningCards.map((c) => (
@@ -460,7 +460,7 @@ export default function FeaturesPage() {
                 — 安心して馬業界の第一線へ。
               </>
             }
-            lead="本校では、設立から15年の中で築き上げた業界からの信頼と業界への実績。一人ひとりにあった進路へと導きます。"
+            lead="設立から15年、積み重ねてきた就職実績と馬業界からの信頼、そして全国に広がるネットワーク。騎手、厩務員、乗馬インストラクターなど、一人ひとりの個性や適性、目標に合わせた進路指導を通じて、夢の実現をサポートします。"
           />
           <RevealGroup className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {careerPaths.map((c) => (

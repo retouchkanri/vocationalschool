@@ -7,7 +7,7 @@ type SectionTitleProps = {
   /** Main Japanese title. */
   title: ReactNode;
   /** Optional lead paragraph under the title. */
-  lead?: string;
+  lead?: ReactNode;
   /** Center (default) or left aligned. */
   align?: "center" | "left";
   /** Use white text (for dark/photo backgrounds). */

@@ -60,9 +60,7 @@ export const metadata: Metadata = {
 };
 
 const OPENCAMPUS_DATES = [
-  { date: "8/23（日）", closed: true },
-  { date: "9/19（土）", closed: false },
-  { date: "10/12（祝・月）", closed: false },
+  { date: "1月10日（日）", badge: "最終受付中" as const },
 ];
 
 type FeatureCard = {
@@ -77,7 +75,7 @@ type FeatureCard = {
 const FEATURES: FeatureCard[] = [
   {
     no: "1",
-    title: "未経験から最短1年6か月\nJRA競馬学校厩務員課程合格へ",
+    title: "未経験から\n最短1年6か月\nJRA競馬学校\n厩務員合格へ",
     body: "在学中にJRA競馬学校厩務員課程を2回受験可能。平成28年以降、41名が在学中に合格し、多くの卒業生が競馬業界で活躍しています。",
     image: "/images/theme/002/feature-jra.jpg",
     href: "/jra",
@@ -85,7 +83,7 @@ const FEATURES: FeatureCard[] = [
   },
   {
     no: "2",
-    title: "本校が管理する馬、約120頭\n担当馬制度で実践的に学べる",
+    title: "本校が管理する\n約120頭の馬たち\n担当馬制度で\n実践的に学べる",
     body: "約120頭の馬たちの中から担当馬を持ち、毎日実践的に学べる環境です。乗用馬から現役競走馬まで、幅広い経験を積むことができます。",
     image: "/images/theme/img_tokucho_img_002_5.jpg",
     href: "/features",
@@ -148,8 +146,8 @@ export default async function Home() {
                   </h2>
                   <dl className="mt-5 space-y-2.5 text-sm leading-relaxed text-ink/80 md:text-[15px]">
                     <div className="flex flex-col gap-1 sm:flex-row sm:gap-4">
-                      <dt className="shrink-0 font-bold text-primary">出願期間</dt>
-                      <dd>令和8年5月1日（金）〜 10月28日（水）</dd>
+                      <dt className="shrink-0 font-bold text-primary">出願締切</dt>
+                      <dd>令和9年1月18日（月）</dd>
                     </div>
                     <div className="flex flex-col gap-1 sm:flex-row sm:gap-4">
                       <dt className="shrink-0 font-bold text-primary">選考方法</dt>
@@ -223,7 +221,7 @@ export default async function Home() {
           <SectionTitle
             eyebrow="FEATURES"
             title="本校が選ばれる理由"
-            lead="千葉・大阪の8施設と全国の牧場ネットワーク。約118頭の馬とともに積む実体験が、夢への最短ルートをつくります。"
+            lead="千葉・大阪に広がる8つの施設、全国の牧場とのネットワーク、そして約118頭の馬たち。恵まれた実践環境の中で、馬とともに学び、経験を積み重ねる毎日が、一人ひとりの可能性を広げ、夢への最短ルートを切り拓きます。"
           />
           <RevealGroup className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {FEATURES.map((card) => (
@@ -243,11 +241,11 @@ export default async function Home() {
                       />
                     </div>
                   </div>
-                  <div className={`relative flex min-h-40 items-end gap-3 px-5 pb-5 pt-4 text-white ${card.accentClass}`}>
+                  <div className={`relative flex min-h-48 items-end gap-3 px-5 pb-5 pt-4 text-white ${card.accentClass}`}>
                     <span className="font-display text-[78px] leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.9)]">
                       {card.no}
                     </span>
-                    <h3 className="pb-1 font-mincho text-xl font-bold leading-snug whitespace-pre-line md:text-[1.35rem]">
+                    <h3 className="pb-1 font-mincho text-[1.05rem] font-bold leading-snug whitespace-pre-line md:text-[1.2rem]">
                       {card.title}
                     </h3>
                   </div>
@@ -289,7 +287,13 @@ export default async function Home() {
           <SectionTitle
             eyebrow="HORSES"
             title="1頭1頭が、心に残る存在になる。"
-            lead="たくさんの馬たちと出会い、触れ合い、それぞれの個性や物語を知る。その一つひとつの経験が、一生忘れられない思い出になります。"
+            lead={
+              <>
+                たくさんの馬たちと出会い、触れ合い、それぞれの個性や物語を知る。
+                <br />
+                その一つひとつの経験が、一生忘れられない思い出になります。
+              </>
+            }
           />
           <HorsePortraitGallery photos={HORSE_PORTRAITS} />
         </div>
@@ -340,36 +344,36 @@ export default async function Home() {
               <SectionTitle
                 align="left"
                 eyebrow="OPEN CAMPUS"
-                title="まずは、馬たちに会いに来てください。"
+                title={
+                  <>
+                    まずは、馬たちに
+                    <br />
+                    会いに来てください。
+                  </>
+                }
               />
               <Reveal>
                 <p className="text-sm leading-loose text-ink/80 md:text-[15px]">
-                  入学をご検討中の方には、まず学校見学・入学説明会へのご参加をお願いしています。
-                  在校生の様子や授業内容、馬業界が求める人材像まで、現地でじっくりご確認いただけます。
-                  説明会後には乗馬体験や馬のお手入れ体験、在校生との交流も。
-                  JR東京駅（八重洲中央口）までの無料送迎があるので、遠方の方も安心してご参加いただけます。
+                  入学をご検討中の方には、学校見学・オープンキャンパスへのご参加をおすすめしています。在校生の姿や授業内容、学校生活、馬業界が求める人材像など、実際に足を運ぶことで、本校ならではの教育環境を体感していただけます。説明会後には、乗馬体験や馬のお手入れ体験、在校生との交流もお楽しみいただけます。
+                  JR東京駅（八重洲中央口）からの無料送迎もございますので、遠方の方も安心してご参加ください。
                 </p>
               </Reveal>
               <Reveal delay={0.15}>
                 <div className="mt-7">
                   <p className="text-xs font-bold tracking-wider text-primary">
-                    現在、受け中の学校見学、オープンキャンパスは、以下の日程となります。
+                    現在、受付中の学校見学・オープンキャンパスは以下の日程になります。
                   </p>
                   <ul className="mt-3 flex flex-wrap gap-2.5">
                     {OPENCAMPUS_DATES.map((d) => (
                       <li
                         key={d.date}
-                        className={`rounded-full border px-4 py-1.5 font-display text-sm font-semibold tracking-wider ${
-                          d.closed
-                            ? "border-ink/20 bg-cream text-ink/40"
-                            : "border-tan/70 bg-white text-primary"
-                        }`}
+                        className="rounded-full border border-tan/70 bg-white px-4 py-1.5 font-display text-sm font-semibold tracking-wider text-primary"
                       >
-                        {d.closed && (
-                          <span className="mr-1.5 text-[10px] font-bold tracking-wide">
-                            受付終了
+                        {d.badge ? (
+                          <span className="mr-1.5 text-[10px] font-bold tracking-wide text-alert">
+                            {d.badge}
                           </span>
-                        )}
+                        ) : null}
                         {d.date}
                       </li>
                     ))}

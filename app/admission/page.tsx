@@ -46,9 +46,14 @@ export const metadata: Metadata = {
 };
 
 const OPEN_CAMPUS_DATES = [
-  { date: "8/23", day: "日", closed: true },
-  { date: "9/19", day: "土", closed: false },
-  { date: "10/12", day: "祝・月", closed: false },
+  { date: "1/10", day: "日", closed: false },
+  { date: "3/13", day: "土", closed: false },
+  { date: "4/3", day: "土", closed: false },
+  { date: "4/25", day: "日", closed: false },
+  { date: "5/8", day: "土", closed: false },
+  { date: "5/30", day: "日", closed: false },
+  { date: "6/27", day: "日", closed: false },
+  { date: "7/11", day: "日", closed: false },
 ];
 
 const REQUIREMENTS = [
@@ -263,7 +268,7 @@ export default function AdmissionPage() {
           <SectionTitle
             eyebrow="OVERVIEW"
             title="新規生徒募集案内"
-            lead="令和9年4月生・令和10年4月生。未経験からのJRA厩務員、牧場就職、乗馬クラブ、観光牧場等の馬の仕事を最短で目指せる馬の専門学校です。"
+            lead="未経験からJRA厩務員、競走馬の育成牧場、乗馬クラブ、観光牧場など、馬に携わる仕事を目指す馬の専門学校です。充実した実践環境と独自の教育カリキュラムで、馬業界への最短ルートを切り拓きます。"
           />
 
           {/* 出願期間の重要告知 */}
@@ -283,8 +288,11 @@ export default function AdmissionPage() {
                     <p className="text-sm font-bold text-ink/70 md:text-base">
                       令和9年4月生
                     </p>
+                    <p className="mt-2 text-sm font-bold text-ink/55 md:text-base">
+                      出願締切
+                    </p>
                     <p className="mt-2 font-mincho text-xl leading-snug text-alert md:text-3xl">
-                      令和8年10月28日（水）
+                      令和9年1月18日（月）
                     </p>
                   </div>
                   <div className="mx-auto h-px w-16 bg-tan/50" />
@@ -292,8 +300,11 @@ export default function AdmissionPage() {
                     <p className="text-sm font-bold text-ink/70 md:text-base">
                       令和10年4月生
                     </p>
+                    <p className="mt-2 text-sm font-bold text-ink/55 md:text-base">
+                      出願期間
+                    </p>
                     <p className="mt-2 font-mincho text-xl leading-snug text-alert md:text-3xl">
-                      令和9年4月1日〜令和9年7月14日（水）
+                      令和9年4月1日～令和9年7月20日（火）
                     </p>
                   </div>
                 </div>
@@ -313,10 +324,10 @@ export default function AdmissionPage() {
               <p className="mt-2 text-center text-sm leading-relaxed text-ink/60">
                 ※現在、下記日程で学校見学オープンキャンパスを受付中です
               </p>
-              <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {OPEN_CAMPUS_DATES.map((d) => (
                   <li
-                    key={d.date}
+                    key={`${d.date}-${d.day}`}
                     className={`rounded-xl border px-3 py-4 text-center transition-transform duration-300 ${
                       d.closed
                         ? "border-ink/15 bg-cream/80"
